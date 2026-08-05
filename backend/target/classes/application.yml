@@ -1,0 +1,48 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: ai-interview-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:ai_interview_db;DB_CLOSE_DELAY=-1;MODE=MySQL}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# Security & JWT Configuration
+app:
+  jwt:
+    secret: ${JWT_SECRET:9a4f2c8d7e1b5a3f6c8d0e2f4a6b8c0d2e4f6a8b0c2d4e6f8a0b2c4d6e8f0a2b}
+    expirationMs: 86400000 # 24 Hours
+    refreshExpirationMs: 604800000 # 7 Days
+
+# Cloudinary Integration
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:demo_cloud}
+  api-key: ${CLOUDINARY_API_KEY:1234567890}
+  api-secret: ${CLOUDINARY_API_SECRET:demo_secret}
+
+# Google Gemini AI Integration
+gemini:
+  api-key: ${GEMINI_API_KEY:YOUR_GEMINI_API_KEY_HERE}
+  model: ${GEMINI_MODEL:gemini-1.5-flash}
+  endpoint: https://generativelanguage.googleapis.com/v1beta/models
